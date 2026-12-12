@@ -386,3 +386,19 @@ a {
 .detail-panel .detail-content li::before { content: '›'; color: var(--violet-principal); position: absolute; left: 3px; }
 .skills-heading { border-top: 1px solid #35445e; padding-top: 24px; }
 .skill-tags span { border: 1px solid #51436d; color: var(--violet-fonce); padding: 7px 10px; border-radius: 7px; font-size: .85rem; }
+
+/* Accueil et compétences */
+.hero-specialty { color: var(--violet-principal); font-weight: 600; font-size: 1.15rem; margin-top: 16px; }
+.availability { display:flex; align-items:center; gap:14px; margin:24px 0; color:var(--violet-fonce); }
+.availability i { font-size:1.5rem; }
+.availability small { display:block; color:var(--texte-secondaire); }
+.hero-actions { display:flex; flex-wrap:wrap; gap:10px; }
+.about-copy { max-width: 850px; }
+#skills { background:#0b1020; }
+#skills h2 { color:#f1f5f9; font-size:1.9rem; margin-bottom:40px; font-weight:700; }
+#skills h2::before { content:'// '; color:#67e8f9; font-family:monospace; }
+.skills-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
+.skills-card { background:#141e31; border:1px solid #29364e; border-radius:12px; padding:24px; }
+.skills-card > i { color:var(--violet-principal); font-size:1.8rem; }
+.skills-card h3 { color:var(--violet-fonce); font-size:1.15rem; margin:12px 0 18px; }
+@media(max-width:767px) { .skills-grid { grid-template-columns:1fr; } }

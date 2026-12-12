@@ -1,41 +1,147 @@
-const faders = document.querySelectorAll('.fade-in');
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
+'use strict';
+
+function initProjectFilters() {
+    const filters = document.getElementById('project-filters');
+    if (!filters) return;
+
+    const cards = Array.from(document.querySelectorAll('.project-card'));
+    const buttons = Array.from(
+        filters.querySelectorAll('[data-filter][data-value]')
+    );
+
+    const counter = document.getElementById('project-count');
+    const empty = document.getElementById('no-projects');
+    const reset = document.getElementById('reset-filters');
+
+    const selected = {
+        engine: 'all',
+        language: 'all'
+    };
+
+    // Vérifie si un projet correspond au filtre sélectionné
+    function matches(card, category, value) {
+        return value === 'all' || (card.dataset[category] || '')
+            .trim()
+            .toLowerCase()
+            .split(/\s+/)
+            .includes(value);
     }
-  });
-}, { threshold: 0.2 });
-faders.forEach(fade => observer.observe(fade));
 
+    // Affiche ou masque un élément
+    function setVisible(element, visible) {
+        element.hidden = !visible;
+        element.style.display = visible ? '' : 'none';
+    }
 
-// Filtrage du catalogue : les deux catégories se combinent.
-const filters = document.querySelector('#project-filters');
-if (filters) {
-  const cards = [...document.querySelectorAll('.project-card')];
-  const buttons = [...filters.querySelectorAll('[data-filter]')];
-  const selected = { engine: 'all', language: 'all' };
-  function updateProjects() {
-    let count = 0;
-    cards.forEach(card => {
-      const matches = Object.entries(selected).every(([key, value]) =>
-        value === 'all' || (card.dataset[key] || '').split(/\s+/).includes(value));
-      card.hidden = !matches;
-      if (matches) count++;
+    // Actualise les projets affichés
+    function updateProjects() {
+        let count = 0;
+
+        cards.forEach(card => {
+            const visible =
+                matches(card, 'engine', selected.engine) &&
+                matches(card, 'language', selected.language);
+
+            setVisible(card, visible);
+
+            if (visible) count++;
+        });
+
+        buttons.forEach(button => {
+            button.setAttribute(
+                'aria-pressed',
+                String(
+                    selected[button.dataset.filter] ===
+                    button.dataset.value
+                )
+            );
+        });
+
+        if (counter) {
+            counter.textContent =
+                `${count} projet${count === 1 ? '' : 's'}`;
+        }
+
+        if (empty) {
+            setVisible(empty, count === 0);
+        }
+    }
+
+    // Initialise les boutons de filtrage
+    buttons.forEach(button => {
+        const category = button.dataset.filter;
+        const value = button.dataset.value;
+
+        if (!Object.prototype.hasOwnProperty.call(selected, category)) {
+            return;
+        }
+
+        // Masque les filtres sans projet associé
+        setVisible(
+            button,
+            cards.some(card => matches(card, category, value)) ||
+            value === 'all'
+        );
+
+        button.addEventListener('click', () => {
+            selected[category] = value;
+            updateProjects();
+        });
     });
-    buttons.forEach(button => button.setAttribute('aria-pressed',
-      String(selected[button.dataset.filter] === button.dataset.value)));
-    document.querySelector('#project-count').textContent = `${count} projet${count === 1 ? '' : 's'}`;
-    document.querySelector('#no-projects').hidden = count !== 0;
-  }
-  buttons.forEach(button => button.addEventListener('click', () => {
-    selected[button.dataset.filter] = button.dataset.value;
+
+    // Réinitialise les filtres
+    if (reset) {
+        reset.addEventListener('click', () => {
+            selected.engine = 'all';
+            selected.language = 'all';
+
+            updateProjects();
+        });
+    }
+
+    setVisible(filters, true);
     updateProjects();
-  }));
-  document.querySelector('#reset-filters').addEventListener('click', () => {
-    selected.engine = selected.language = 'all';
-    updateProjects();
-  });
-  updateProjects();
-  filters.hidden = false;
+}
+
+// Gestion des animations au défilement
+function initAnimations() {
+    const elements = document.querySelectorAll('.fade-in');
+
+    if (!('IntersectionObserver' in window)) {
+        elements.forEach(element => {
+            element.classList.add('visible');
+        });
+
+        return;
+    }
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.1
+    });
+
+    elements.forEach(element => {
+        observer.observe(element);
+    });
+}
+
+// Initialisation du site
+function init() {
+    initProjectFilters();
+    initAnimations();
+}
+
+// Attend le chargement complet du HTML
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init, {
+        once: true
+    });
+} else {
+    init();
 }
