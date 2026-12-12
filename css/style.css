@@ -358,3 +358,31 @@ a {
 @media(max-width:991px) { .project-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 
 @media(max-width:575px) { .project-grid { grid-template-columns:1fr; } .project-card .project-title { min-height:0; } .navbar-brand { font-size:1rem; } }
+
+
+/* Filtres du catalogue */
+[hidden] { display: none !important; }
+.project-filters { margin-bottom: 24px; }
+.filter-group { margin-bottom: 16px; }
+.filter-label { display: block; color: var(--texte-secondaire); font-size: .85rem; margin-bottom: 8px; }
+.filter-options, .detail-tags, .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.filter-button { background: #141e31; color: var(--violet-fonce); border: 1px solid #35445e; border-radius: 6px; padding: 8px 14px; }
+.filter-button:hover { border-color: var(--violet-principal); }
+.filter-button[aria-pressed="true"] { background: var(--violet-principal); color: #101425; border-color: var(--violet-principal); }
+.filter-summary { display: flex; align-items: center; justify-content: space-between; color: var(--texte-secondaire); border-top: 1px solid #29364e; padding-top: 12px; }
+.filter-reset { background: none; border: 0; color: var(--violet-fonce); padding: 6px; }
+.filter-button:focus-visible, .filter-reset:focus-visible { outline: 2px solid #67e8f9; outline-offset: 3px; }
+.empty-projects { text-align: center; padding: 40px; color: var(--texte-secondaire); }
+/* Présentation commune des pages projets */
+.detail-panel { background: #141e31; border: 1px solid #29364e; border-radius: 14px; padding: clamp(16px, 3vw, 32px); }
+.detail-panel h1 { color: var(--violet-principal); font-size: clamp(1.6rem, 3vw, 2.4rem); }
+.detail-panel header p { margin: 10px 0; }
+.detail-tags { margin-bottom: 18px; }
+.detail-tags span { background: #28213d; color: var(--violet-fonce); padding: 5px 10px; border-radius: 7px; font-size: .85rem; }
+.detail-panel .detail-content { padding: 0; border: 0; background: transparent; color: var(--texte-principal); }
+.detail-panel .detail-video { margin: 20px 0; }
+.detail-panel .detail-content ul { list-style: none; padding: 0; }
+.detail-panel .detail-content li { position: relative; padding-left: 22px; margin-bottom: 12px; }
+.detail-panel .detail-content li::before { content: '›'; color: var(--violet-principal); position: absolute; left: 3px; }
+.skills-heading { border-top: 1px solid #35445e; padding-top: 24px; }
+.skill-tags span { border: 1px solid #51436d; color: var(--violet-fonce); padding: 7px 10px; border-radius: 7px; font-size: .85rem; }

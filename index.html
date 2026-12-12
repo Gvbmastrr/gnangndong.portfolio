@@ -74,8 +74,10 @@
   <section id="projects" class="fade-in">
     <div class="container">
       <h2>Projets</h2>
-      <div class="project-grid">
-<article class="project-box project-card">
+      <div class="project-filters" id="project-filters" hidden>
+  <div class="filter-group" role="group" aria-label="Moteurs et frameworks"><span class="filter-label">Moteurs et frameworks</span><div class="filter-options"><button type="button" class="filter-button" data-filter="engine" data-value="all" aria-pressed="true">Tous</button><button type="button" class="filter-button" data-filter="engine" data-value="unity" aria-pressed="false">Unity</button><button type="button" class="filter-button" data-filter="engine" data-value="unreal" aria-pressed="false">Unreal Engine</button><button type="button" class="filter-button" data-filter="engine" data-value="custom" aria-pressed="false">Moteur custom</button><button type="button" class="filter-button" data-filter="engine" data-value="sdl2" aria-pressed="false">SDL2</button><button type="button" class="filter-button" data-filter="engine" data-value="web" aria-pressed="false">Web</button></div></div><div class="filter-group" role="group" aria-label="Langages"><span class="filter-label">Langages</span><div class="filter-options"><button type="button" class="filter-button" data-filter="language" data-value="all" aria-pressed="true">Tous</button><button type="button" class="filter-button" data-filter="language" data-value="cpp" aria-pressed="false">C++</button><button type="button" class="filter-button" data-filter="language" data-value="csharp" aria-pressed="false">C#</button><button type="button" class="filter-button" data-filter="language" data-value="javascript" aria-pressed="false">JavaScript</button><button type="button" class="filter-button" data-filter="language" data-value="python" aria-pressed="false">Python</button></div></div><div class="filter-summary"><span id="project-count" role="status"></span><button type="button" id="reset-filters" class="filter-reset">Réinitialiser</button></div></div>
+<div class="project-grid">
+<article class="project-box project-card" data-engine="sdl2" data-language="cpp">
   <a class="project-media" href="projects/chess.html" aria-label="Découvrir Jeu d’échecs"><div class="card-placeholder"><i class="bi bi-controller" aria-hidden="true"></i><span>Vidéo à venir</span></div></a>
   <div class="project-card-body">
     <h3 class="project-title">Jeu d’échecs</h3>
@@ -84,7 +86,7 @@
     <a class="btn btn-outline-dev project-link" href="projects/chess.html">Voir le projet <i class="bi bi-arrow-right"></i></a>
   </div>
 </article>
-<article class="project-box project-card">
+<article class="project-box project-card" data-engine="unity" data-language="csharp">
   <div class="project-media">
     <iframe src="https://www.youtube.com/embed/AA72ge46s8s" title="The Hundredth Ascent – démonstration" loading="lazy" allowfullscreen></iframe>
   </div>
@@ -95,7 +97,7 @@
     <a class="btn btn-outline-dev project-link" href="projects/the-hundredth-ascent.html">Voir le projet <i class="bi bi-arrow-right"></i></a>
   </div>
 </article>
-<article class="project-box project-card">
+<article class="project-box project-card" data-engine="unity" data-language="csharp">
   <div class="project-media">
     <iframe src="https://www.youtube.com/embed/dQBAAIlCriM" title="Projet FPS – démonstration" loading="lazy" allowfullscreen></iframe>
   </div>
@@ -107,6 +109,7 @@
   </div>
 </article>
 </div>
+<p id="no-projects" class="empty-projects" hidden>Aucun projet correspondant aux filtres.</p>
 </div>
   </section>
 
