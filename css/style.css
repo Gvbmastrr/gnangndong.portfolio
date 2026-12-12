@@ -167,3 +167,25 @@ a { color:#67e8f9; }
 footer { background:#10182a; border-color:#263249; }
 .fade-in { opacity:1; transform:none; }
 @media(prefers-reduced-motion:reduce) { * { scroll-behavior:auto!important; transition:none!important; } }
+
+/* Catalogue et pages projets */
+.project-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.project-card { padding:0; overflow:hidden; display:flex; flex-direction:column; }
+.project-media { display:block; aspect-ratio:16/9; overflow:hidden; background:#0b1020; }
+.project-media img { width:100%; height:100%; object-fit:cover; }
+.card-placeholder { height:100%; min-height:120px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; color:var(--texte-secondaire); background:#0b1020; }
+.card-placeholder i { font-size:2rem; color:var(--violet-principal); }
+.project-card-body { padding:22px; display:flex; flex-direction:column; flex:1; }
+.project-card .project-title { min-height:2.5em; margin-bottom:8px; }
+.project-tech { color:var(--violet-fonce); font-family:ui-monospace,Consolas,monospace; font-size:.9rem; }
+.project-link { margin-top:auto; align-self:flex-start; }
+.project-detail { max-width:960px; padding-top:110px; padding-bottom:70px; min-height:90vh; }
+.back-link { display:inline-block; margin-bottom:28px; text-decoration:none; }
+.project-detail h1 { font-size:clamp(2rem,4vw,3rem); color:#f1f5f9; margin-bottom:16px; }
+.detail-video { margin:28px 0; border-radius:12px; overflow:hidden; background:#141e31; }
+.detail-video.card-placeholder { aspect-ratio:16/9; }
+.detail-content { padding:28px; border:1px solid #29364e; border-radius:12px; background:#141e31; color:var(--texte-secondaire); line-height:1.75; }
+.detail-content h2 { color:var(--violet-fonce); font-size:1.35rem; margin-bottom:16px; }
+.detail-content h2:not(:first-child) { margin-top:28px; }
+@media(max-width:991px) { .project-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:575px) { .project-grid { grid-template-columns:1fr; } .project-card .project-title { min-height:0; } .navbar-brand { font-size:1rem; } }
